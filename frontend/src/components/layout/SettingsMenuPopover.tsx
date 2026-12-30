@@ -36,7 +36,10 @@ export const SettingsMenuPopover: React.FC<SettingsMenuPopoverProps> = ({
     isAudioEnabled,
     toggleAudio,
     openModelTrust,
+    metrics,
   } = useAppStore();
+
+  const cadAuc = metrics?.CAD.cv.roc_auc_mean;
 
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -223,10 +226,10 @@ export const SettingsMenuPopover: React.FC<SettingsMenuPopoverProps> = ({
                   <Cpu className="w-3.5 h-3.5 text-teal-400" />
                   <span>Model Engine</span>
                 </span>
-                <span className="text-teal-300 font-bold text-[10px]">XGB-Calibrated</span>
+                <span className="text-teal-300 font-bold text-[10px]">Calibrated LR</span>
               </div>
               <p className="text-[10px] text-slate-400 font-sans leading-relaxed">
-                Multi-target gradient boosted classifier (CAD, LAD, LCX, RCA) calibrated on Z-Alizadeh Sani cohort (AUC 0.94).
+                Calibrated logistic regression, one model per target (CAD, LAD, LCX, RCA), trained on the Z-Alizadeh Sani cohort{cadAuc !== undefined && ` (CAD AUC ${cadAuc.toFixed(3)})`}.
               </p>
               <button
                 type="button"

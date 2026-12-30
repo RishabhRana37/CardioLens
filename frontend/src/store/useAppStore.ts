@@ -53,7 +53,6 @@ export interface AppState {
   patient: Record<string, number | string> | null; // Working feature vector
   baseline: Record<string, number | string> | null; // Baseline snapshot for What-If deltas
   patientSummary: string | null;
-  patientRiskTier: 'high' | 'moderate' | 'low' | null;
 
   // Predictions & Explainability
   predictions: Record<Target, Prediction> | null;
@@ -169,7 +168,6 @@ export const useAppStore = create<AppState>()(
       patient: null,
       baseline: null,
       patientSummary: null,
-      patientRiskTier: null,
 
       predictions: null,
       baselinePredictions: null,
@@ -231,7 +229,6 @@ export const useAppStore = create<AppState>()(
             predictions: predRes.predictions,
             baselinePredictions: { ...predRes.predictions },
             patientSummary: patientDetail.summary,
-            patientRiskTier: patientDetail.risk_tier,
           });
 
           // Fetch explanation for active vessel
@@ -507,7 +504,6 @@ export const useAppStore = create<AppState>()(
           patient: null,
           baseline: null,
           patientSummary: null,
-          patientRiskTier: null,
           predictions: null,
           baselinePredictions: null,
           explanation: null,

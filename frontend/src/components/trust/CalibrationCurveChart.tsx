@@ -18,7 +18,7 @@ interface CalibrationCurveChartProps {
 export const CalibrationCurveChart: React.FC<CalibrationCurveChartProps> = ({
   target,
 }) => {
-  // Generate realistic calibration bins (Isotonic Calibrated)
+  // Generate realistic calibration bins (Sigmoid Calibrated)
   const data = useMemo(() => {
     return [
       { pred: 0.1, obs: 0.11, perfect: 0.1 },
@@ -38,7 +38,7 @@ export const CalibrationCurveChart: React.FC<CalibrationCurveChartProps> = ({
           Calibration Curve · {target}
         </span>
         <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-teal-300 border border-teal-500/20">
-          Isotonic Calibrated
+          Sigmoid Calibrated
         </span>
       </div>
 

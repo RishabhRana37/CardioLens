@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useAppStore, DetailsSubSection } from '../../store/useAppStore';
+import { getRiskTier } from '../../three/colorScale';
 import { CardioLogo } from '../common/CardioLogo';
 import { SettingsMenuPopover } from './SettingsMenuPopover';
 import {
@@ -32,7 +33,8 @@ export const TopBar: React.FC = () => {
     activeDetailsSection,
     openDetailsSection,
     patientSummary,
-    patientRiskTier,
+    predictions,
+    metrics,
     openDisclaimerModal,
     openModelTrust,
     patients,
@@ -40,6 +42,10 @@ export const TopBar: React.FC = () => {
     loadSample,
     isPredicting,
   } = useAppStore();
+
+  // Both badges come from the model output, so they cannot drift from the results shown elsewhere
+  const riskTier = predictions ? getRiskTier(predictions.CAD.probability).tier : null;
+  const cadAuc = metrics?.CAD.cv.roc_auc_mean;
 
   // Close "More" dropdown on outside click
   useEffect(() => {
@@ -150,17 +156,17 @@ export const TopBar: React.FC = () => {
                     </option>
                   ))}
                 </select>
-                {patientRiskTier && (
+                {riskTier && (
                   <span
                     className={`text-[10px] font-mono uppercase px-1.5 py-0.2 rounded shrink-0 pointer-events-none ${
-                      patientRiskTier === 'high'
+                      riskTier === 'high'
                         ? 'bg-red-950/80 text-red-300 border border-red-800/50'
-                        : patientRiskTier === 'moderate'
+                        : riskTier === 'moderate'
                         ? 'bg-amber-950/80 text-amber-300 border border-amber-800/50'
                         : 'bg-green-950/80 text-green-300 border border-green-800/50'
                     }`}
                   >
-                    {patientRiskTier}
+                    {riskTier}
                   </span>
                 )}
               </>
@@ -320,9 +326,11 @@ export const TopBar: React.FC = () => {
           >
             <ShieldCheck className="w-3.5 h-3.5 text-teal-400 shrink-0 group-hover:scale-110 transition-transform" />
             <span className="hidden xl:inline text-[11px] font-bold">Model Trust</span>
-            <span className="text-[9px] px-1 py-0.2 rounded bg-teal-900/90 text-teal-200 border border-teal-500/30 font-bold">
-              AUC 0.94
-            </span>
+            {cadAuc !== undefined && (
+              <span className="text-[9px] px-1 py-0.2 rounded bg-teal-900/90 text-teal-200 border border-teal-500/30 font-bold">
+                AUC {cadAuc.toFixed(3)}
+              </span>
+            )}
           </button>
 
           {/* Clinical Safety Disclaimer Pill (Required) */}

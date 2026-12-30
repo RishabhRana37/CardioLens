@@ -41,7 +41,7 @@ const STEPS: CoachStep[] = [
   },
   {
     title: '4. Validate Model Trust & SHAP',
-    desc: 'Explore Recharts SHAP waterfalls on the dashboard and open the Model Trust drawer to inspect 10-fold cross-validation metrics (AUC 0.94).',
+    desc: 'Explore Recharts SHAP waterfalls on the dashboard and open the Model Trust drawer to inspect 10-fold cross-validation metrics (CAD AUC 0.925).',
     icon: ShieldCheck,
     tag: 'Zone 3: Rigor & SHAP',
   },

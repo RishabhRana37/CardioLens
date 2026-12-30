@@ -475,7 +475,7 @@ export const MOCK_SAMPLE_PATIENTS: SamplePatientDetail[] = [
   },
   {
     id: 107,
-    summary: 'Patient #107 · 49M · Ex-Smoker, Borderline Lipid Markers · Moderate Risk',
+    summary: 'Patient #107 · 49M · Ex-Smoker, Borderline Lipid Markers',
     actual_cad: 'Normal',
     actual_lad: 'Normal',
     actual_lcx: 'Normal',

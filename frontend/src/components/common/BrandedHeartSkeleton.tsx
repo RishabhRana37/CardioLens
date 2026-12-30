@@ -13,7 +13,7 @@ export const BrandedHeartSkeleton: React.FC<BrandedHeartSkeletonProps> = ({
 
   const steps = [
     'Parsing BodyParts3D FMA anatomical meshes...',
-    'Calibrating 10-Fold CV LightGBM & XGBoost models...',
+    'Loading calibrated logistic regression models...',
     'Synthesizing localized SHAP feature attributions...',
     'Rendering interactive hemodynamics & living shaders...',
   ];
