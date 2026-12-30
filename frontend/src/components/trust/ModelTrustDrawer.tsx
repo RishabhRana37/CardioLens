@@ -309,10 +309,10 @@ export const ModelTrustDrawer: React.FC = () => {
                   <strong className="text-slate-300">Cohort:</strong> Z-Alizadeh Sani Cardiovascular Dataset (N=303 patients, 55 demographic, symptom, ECG, laboratory & echocardiographic features).
                 </li>
                 <li>
-                  <strong className="text-slate-300">Model Architecture:</strong> Multi-Task Extreme Gradient Boosting (XGBoost) Ensemble with Isotonic Probability Calibration.
+                  <strong className="text-slate-300">Model Architecture:</strong> Logistic regression with sigmoid (Platt) probability calibration, one model per target.
                 </li>
                 <li>
-                  <strong className="text-slate-300">Explainability Engine:</strong> TreeSHAP (Lundberg et al., Nature Machine Intelligence) computing exact Shapley values.
+                  <strong className="text-slate-300">Explainability Engine:</strong> Closed-form linear SHAP on the log-odds scale, computed in the browser from the model weights.
                 </li>
               </ul>
             </div>

@@ -15,7 +15,7 @@ export const CinematicBootScreen: React.FC<CinematicBootScreenProps> = ({ onComp
   useEffect(() => {
     const timer1 = setTimeout(() => {
       setProgress(40);
-      setStatusText('Calibrating 10-Fold CV LightGBM & XGBoost Models...');
+      setStatusText('Loading Calibrated Logistic Regression Models...');
     }, 450);
 
     const timer2 = setTimeout(() => {
